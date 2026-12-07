@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>ARCADE — Small games, made at home</title>
-<meta name="description" content="A personal arcade of small browser games. Built at home, played anywhere." />
+<title>ARCADE — Random games I vibecoded</title>
+<meta name="description" content="A collection of random browser games I vibecoded for fun. No big plan. Just games." />
 <meta name="theme-color" content="#08080a" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2308080a'/><circle cx='50' cy='50' r='17' fill='%23d9ff3c'/></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -311,6 +311,11 @@ h1 em{
 }
 .row a:hover p{transform:translateX(12px);color:#b8b4ad}
 
+.tag{
+  display:inline-block;margin-top:13px;padding:4px 8px;border:1px solid var(--line);
+  border-radius:999px;font:9px "JetBrains Mono",monospace;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--faint);
+}
 .row .side{
   display:flex;align-items:center;gap:clamp(14px,2.5vw,28px);
   font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;
@@ -347,6 +352,57 @@ h1 em{
 }
 #peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #peek img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ============================================================
+   TOOLS + POLISH
+   ============================================================ */
+.eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--acid);
+  box-shadow:0 0 12px rgba(217,255,60,.9);
+}
+.feature-sub{
+  margin:9px 0 0;color:rgba(243,241,237,.62);font-size:13px;
+  line-height:1.45;max-width:46ch;
+}
+.feature .badge span{
+  width:5px;height:5px;border-radius:50%;background:#08080a;
+  box-shadow:0 0 7px rgba(8,8,10,.8);
+}
+.tools{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin:20px var(--pad) 0;padding:0 0 18px;
+}
+.search{
+  display:flex;align-items:center;gap:10px;width:min(420px,100%);
+  border:1px solid var(--line);border-radius:999px;padding:11px 16px;
+  background:rgba(243,241,237,.025);transition:.3s;
+}
+.search:focus-within{border-color:rgba(217,255,60,.45);background:rgba(217,255,60,.035)}
+.search span{font-size:18px;color:var(--muted);line-height:1}
+.search input{
+  width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+  font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;
+}
+.search input::placeholder{color:var(--faint)}
+.tool-note{
+  font:10px "JetBrains Mono",monospace;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--faint);text-align:right;
+}
+.empty{
+  display:none;margin:30px var(--pad);padding:42px 20px;text-align:center;
+  border:1px dashed var(--line);border-radius:16px;color:var(--muted);
+  font:11px "JetBrains Mono",monospace;letter-spacing:.08em;
+}
+.row.hidden{display:none}
+.row .num{position:relative}
+.row .num::after{
+  content:"";display:block;width:18px;height:1px;margin-top:8px;
+  background:var(--line);transition:width .35s var(--ease),background .35s;
+}
+.row a:hover .num::after{width:30px;background:var(--acid)}
+.row .mthumb,.row .thumb{
+  background:linear-gradient(135deg,#17171d,#0d0d10);
+}
 
 /* ============================================================
    FOOTER + MARQUEE
@@ -405,6 +461,9 @@ body.rainbow .feature:hover .go{
   .row p{font-size:12.5px}
   #peek{display:none}
   .hero-foot{flex-direction:column;align-items:flex-start;gap:26px}
+  .tools{align-items:flex-start;flex-direction:column}
+  .tool-note{text-align:left}
+  .feature-sub{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -441,14 +500,14 @@ body.rainbow .feature:hover .go{
   </header>
 
   <section class="hero">
-    <div class="eyebrow">Personal arcade · v1.1</div>
-    <h1>Small games,<br /><span class="hollow">made</span> <em>at home.</em></h1>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> Random games · vibecoded for fun</div>
+    <h1>Random games,<br /><span class="hollow">vibecoded</span> <em>for fun.</em></h1>
     <div class="hero-foot">
-      <p class="lede">I build these in my room at night. Everything runs in the browser, so there's nothing to install and nothing to sign into — pick one and it's already playing.</p>
+      <p class="lede">This is basically my little collection of random games I vibecoded whenever I got an idea. Some are polished, some are absolutely cursed, and most were probably made way too late at night. Pick one and play.</p>
       <div class="stats">
         <div class="stat"><b id="s-count">00</b><span>Titles</span></div>
-        <div class="stat"><b>00</b><span>Installs</span></div>
-        <div class="stat" id="infStat"><b>∞</b><span>Replays</span></div>
+        <div class="stat"><b>0</b><span>Downloads needed</span></div>
+        <div class="stat" id="infStat"><b>∞</b><span>Bad ideas</span></div>
       </div>
     </div>
   </section>
@@ -459,19 +518,27 @@ body.rainbow .feature:hover .go{
     </div>
     <div class="label">
       <div>
-        <div class="badge">Latest build</div>
-        <h2 id="featureTitle">Untitled</h2>
+        <div class="badge"><span></span> Latest vibecode</div>
+        <h2 id="featureTitle">Untitled</h2><p class="feature-sub" id="featureDesc">The newest questionable idea.</p>
       </div>
       <div class="go">↗</div>
     </div>
   </a>
 
   <div class="index-head" id="index">
-    <h2>The Index</h2>
+    <h2>All the random stuff</h2>
     <span id="head-count">00 entries</span>
+  </div>
+  <div class="tools">
+    <label class="search">
+      <span>⌕</span>
+      <input id="search" type="search" placeholder="Search games..." autocomplete="off" />
+    </label>
+    <div class="tool-note">Everything here is a little vibecode project.</div>
   </div>
 
   <ul class="list" id="list"></ul>
+  <div class="empty" id="empty">Nothing here yet. Either I haven't vibecoded it, or you typed something weird.</div>
 
   <footer>
     <div class="marquee" aria-hidden="true">
@@ -481,9 +548,9 @@ body.rainbow .feature:hover .go{
       </div>
     </div>
     <div class="foot-in">
-      <span>Built by hand · 2026</span>
+      <span>Vibecoded with questionable amounts of caffeine · 2026</span>
       <span id="secretMsg">welcome back, nerd</span>
-      <span>Played <a href="#index">from the top</a></span>
+      <span>More games <a href="#index">down here ↓</a></span>
     </div>
   </footer>
 
@@ -497,19 +564,26 @@ body.rainbow .feature:hover .go{
    ============================================================ */
 const HERO = {
   title: "Hex War",
+  desc: "A chaotic little strategy game built because the idea sounded cool.",
   href: "games/hex_war.html",
   img: "thumbs/hex_war.jpg"
 };
 
 const GAMES = [
-  { title: "Neon Snake",  desc: "The classic, but it glows and the walls hate you.", href: "games/snake.html",  img: "thumbs/snake.jpg",  year: 2026 },
-  { title: "2048",        desc: "Slide tiles, merge numbers, ruin an afternoon.",   href: "games/2048.html",   img: "thumbs/2048.jpg",   year: 2026 },
-  { title: "Breakout",    desc: "One paddle. A lot of bricks. Pure spite.",         href: "games/breakout.html", img: "thumbs/breakout.jpg", year: 2026 },
-  { title: "Flappy",      desc: "Tap. Die. Tap again. Repeat forever.",             href: "games/flappy.html", img: "thumbs/flappy.jpg", year: 2025 },
-  { title: "Untitled",    desc: "Empty slot — drop the file in the repo and fill this in.", href: "", img: "", year: 2026 }
+  { title: "Neon Snake", desc: "The classic, but it glows and the walls hate you.", href: "games/snake.html", img: "thumbs/snake.jpg", year: 2026, tag: "arcade" },
+  { title: "2048", desc: "Slide tiles, merge numbers, ruin an afternoon.", href: "games/2048.html", img: "thumbs/2048.jpg", year: 2026, tag: "puzzle" },
+  { title: "Breakout", desc: "One paddle. A lot of bricks. Pure spite.", href: "games/breakout.html", img: "thumbs/breakout.jpg", year: 2026, tag: "arcade" },
+  { title: "Flappy", desc: "Tap. Die. Tap again. Repeat forever.", href: "games/flappy.html", img: "thumbs/flappy.jpg", year: 2025, tag: "arcade" },
+  { title: "Untitled", desc: "Empty slot — drop the file in the repo and fill this in.", href: "", img: "", year: 2026, tag: "coming soon" }
 ];
 
+// Put your GitHub repo here. Example:
+// https://github.com/username/repository
 const REPO_URL = "https://github.com/YOUR-USERNAME/YOUR-REPO";
+
+// Optional: if your thumbnails live somewhere else, put the folder URL here.
+// Leave it empty to use the normal thumbs/ folder in this repo.
+const THUMB_BASE = "";
 /* ========================================================== */
 
 if (REPO_URL) document.getElementById("repoLink").href = REPO_URL;
@@ -556,11 +630,78 @@ if (REPO_URL) document.getElementById("repoLink").href = REPO_URL;
   tick();
 })();
 
-/* ---------- procedural fallback ---------- */
+/* ---------- image system ---------- */
+/*
+  Images used to break when a thumbnail was missing or its path/capitalization
+  did not match the repo. Every image now gets a generated thumbnail first,
+  then tries the real file. If the real file fails, the generated one stays.
+*/
+function escapeXml(value){
+  return String(value).replace(/[<>&'"]/g, ch => ({
+    "<":"&lt;", ">":"&gt;", "&":"&amp;", "'":"&apos;", '"':"&quot;"
+  }[ch]));
+}
+
+function fallbackSvg(title, variant = 0){
+  const palettes = [
+    ["#d9ff3c","#181b0d","#08080a"],
+    ["#5c9dff","#17122c","#08080a"],
+    ["#ff6a3d","#28130d","#08080a"],
+    ["#ff5cf0","#211027","#08080a"],
+    ["#35e0d0","#0c2423","#08080a"]
+  ];
+  const [accent, mid, dark] = palettes[variant % palettes.length];
+  const label = escapeXml(String(title).slice(0,18).toUpperCase());
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${dark}"/><stop offset=".58" stop-color="${mid}"/><stop offset="1" stop-color="${accent}" stop-opacity=".3"/>
+      </linearGradient>
+      <pattern id="h" width="86" height="75" patternUnits="userSpaceOnUse">
+        <path d="M21 2h44l19 35-19 36H21L2 37z" fill="none" stroke="${accent}" stroke-opacity=".16" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="600" fill="url(#g)"/>
+    <rect width="1200" height="600" fill="url(#h)"/>
+    <circle cx="930" cy="120" r="170" fill="${accent}" opacity=".08"/>
+    <circle cx="180" cy="500" r="220" fill="${accent}" opacity=".06"/>
+    <path d="M0 470 Q280 300 560 455 T1200 360 V600H0Z" fill="#050508" opacity=".65"/>
+    <text x="72" y="118" fill="${accent}" font-family="monospace" font-size="22" letter-spacing="7">VIBECODE // ${String(variant+1).padStart(2,"0")}</text>
+    <text x="72" y="510" fill="#f3f1ed" font-family="Arial,sans-serif" font-weight="800" font-size="72" letter-spacing="-2">${label}</text>
+    <text x="75" y="550" fill="${accent}" font-family="monospace" font-size="17" letter-spacing="5">RANDOM GAME</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function imageSrc(path){
+  if(!path) return "";
+  if(/^https?:\/\//i.test(path) || path.startsWith("data:")) return path;
+  if(THUMB_BASE){
+    return THUMB_BASE.replace(/\/$/,"") + "/" + path.split("/").pop();
+  }
+  return path;
+}
+
+function setGameImage(img, path, title, variant = 0){
+  const fallback = fallbackSvg(title, variant);
+  img.src = fallback;
+  img.dataset.realSrc = imageSrc(path);
+  if(path){
+    const real = new Image();
+    real.onload = () => {
+      img.src = real.src;
+    };
+    real.onerror = () => {};
+    real.src = imageSrc(path);
+  }
+}
+
 function fallback(seed){
+  const palettes = ["#d9ff3c","#5c9dff","#ff6a3d","#ff5cf0","#35e0d0"];
   let h = 0;
   for(const ch of seed) h = (h*31 + ch.charCodeAt(0)) % 360;
-  return `linear-gradient(135deg, hsl(${h} 70% 20%), hsl(${(h+52)%360} 65% 11%) 55%, hsl(${(h+210)%360} 55% 16%))`;
+  const accent = palettes[h % palettes.length];
+  return `radial-gradient(circle at 75% 25%, ${accent}22, transparent 28%), linear-gradient(135deg,#17171d,#0d0d10 58%,${accent}12)`;
 }
 
 /* ---------- hero showcase ---------- */
@@ -568,14 +709,13 @@ function fallback(seed){
   const a = document.getElementById("feature");
   const img = document.getElementById("featureImg");
   const t = document.getElementById("featureTitle");
+  const d = document.getElementById("featureDesc");
   if(!HERO.href){ a.style.display = "none"; return; }
   a.href = HERO.href;
   t.textContent = HERO.title;
+  d.textContent = HERO.desc || "The newest questionable idea.";
   img.parentElement.style.background = fallback(HERO.title);
-  if(HERO.img){
-    img.src = HERO.img;
-    img.onerror = () => img.remove();
-  }
+  setGameImage(img, HERO.img, HERO.title, 0);
 })();
 
 /* ---------- build list ---------- */
@@ -621,6 +761,12 @@ GAMES.forEach((g,i)=>{
 
   body.appendChild(h3);
   if(g.desc) body.appendChild(p);
+  if(g.tag){
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = g.tag;
+    body.appendChild(tag);
+  }
 
   const side = document.createElement("div");
   side.className = "side";
@@ -642,21 +788,18 @@ GAMES.forEach((g,i)=>{
   mt.className = "mthumb";
   mt.style.background = fallback(g.title);
   mt.style.overflow = "hidden";
-  if(g.img){
-    const mi = document.createElement("img");
-    mi.src = g.img; mi.alt = ""; mi.loading = "lazy";
-    mi.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
-    mi.onerror = () => mi.remove();
-    mt.appendChild(mi);
-  }
+  const mi = document.createElement("img");
+  mi.alt = ""; mi.loading = "lazy";
+  mi.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+  setGameImage(mi, g.img, g.title, i);
+  mt.appendChild(mi);
   a.insertBefore(mt, body);
 
   if(fine && g.href){
     a.addEventListener("pointerenter", ()=>{
       peek.style.background = fallback(g.title);
-      peekImg.src = g.img || "";
-      peekImg.style.display = g.img ? "block" : "none";
-      peekImg.onerror = () => { peekImg.style.display = "none"; };
+      setGameImage(peekImg, g.img, g.title, i);
+      peekImg.style.display = "block";
       px = tx; py = ty;
       peek.classList.add("on");
       peekOn = true;
@@ -674,6 +817,23 @@ GAMES.forEach((g,i)=>{
 
 document.getElementById("s-count").textContent = String(realCount).padStart(2,"0");
 document.getElementById("head-count").textContent = String(realCount).padStart(2,"0") + (realCount===1 ? " entry" : " entries");
+
+/* search */
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+function filterGames(){
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  [...list.children].forEach(li=>{
+    const game = GAMES[[...list.children].indexOf(li)];
+    const hay = `${game.title} ${game.desc} ${game.tag || ""}`.toLowerCase();
+    const match = !q || hay.includes(q);
+    li.classList.toggle("hidden", !match);
+    if(match) shown++;
+  });
+  empty.style.display = shown ? "none" : "block";
+}
+search.addEventListener("input", filterGames);
 
 /* scroll reveal */
 const io = new IntersectionObserver(entries=>{
